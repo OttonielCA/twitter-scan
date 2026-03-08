@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.*
+.env.local
+.env.production
+.env.development
+!.env.example
+!.env.local.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Next.js (covered in DASHBOARD/.gitignore too)
+.next/
+out/
+build/

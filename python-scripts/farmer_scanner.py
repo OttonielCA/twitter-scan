@@ -20,8 +20,12 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 SUPABASE_URL = os.environ["SUPABASE_URL"]
 SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 
-TWITTER_API_KEY = os.environ["TWITTER_API_KEY"]
-TWITTER_API_URL = "https://api.twitterapi.io/twitter/user/info"
+BLIPBIRD_KEY = os.getenv("SCAN_BLIPBIRD_KEY", "").strip()
+TWITTER_API_KEY = BLIPBIRD_KEY or os.environ["TWITTER_API_KEY"]
+TWITTER_API_URL = (
+    "https://api.blipbird.com/twitter/user/info" if BLIPBIRD_KEY
+    else "https://api.twitterapi.io/twitter/user/info"
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -98,6 +102,8 @@ def fetch_twitter_user(username: str, max_retries: int = 5) -> Optional[Dict]:
                 TWITTER_API_URL,
                 headers={"X-API-Key": TWITTER_API_KEY},
                 params={"userName": username},
+                timeout=15,
+                allow_redirects=False,
             )
             if response.status_code == 200:
                 data = response.json()

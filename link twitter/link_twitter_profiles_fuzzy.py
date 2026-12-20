@@ -20,8 +20,12 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 SUPABASE_URL = os.environ["SUPABASE_URL"]
 SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 
-TWITTER_API_KEY = os.environ["TWITTER_API_KEY"]
-TWITTER_API_URL = "https://api.twitterapi.io/twitter/user/info"
+BLIPBIRD_KEY = os.getenv("SCAN_BLIPBIRD_KEY", "").strip()
+TWITTER_API_KEY = BLIPBIRD_KEY or os.environ["TWITTER_API_KEY"]
+TWITTER_API_URL = (
+    "https://api.blipbird.com/twitter/user/info" if BLIPBIRD_KEY
+    else "https://api.twitterapi.io/twitter/user/info"
+)
 
 KOL_LIST_PATH = "context/kol-list.md"
 SIMILARITY_THRESHOLD = 0.8
@@ -41,7 +45,13 @@ def extract_username(url: str) -> Optional[str]:
 def fetch_twitter_user(username: str, max_retries: int = 5) -> Optional[Dict]:
     for attempt in range(max_retries):
         try:
-            response = requests.get(TWITTER_API_URL, headers={"X-API-Key": TWITTER_API_KEY}, params={"userName": username})
+            response = requests.get(
+                TWITTER_API_URL,
+                headers={"X-API-Key": TWITTER_API_KEY},
+                params={"userName": username},
+                timeout=15,
+                allow_redirects=False,
+            )
             if response.status_code == 200:
                 data = response.json()
                 return data.get("data") if data.get("status") == "success" else None

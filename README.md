@@ -39,7 +39,7 @@ twitter-scan/
 - Rich terminal output with color-coded buy/sell indicators
 
 ### 🌾 Farmer Scanner (`python-scripts/farmer_scanner.py`)
-- Fetches Twitter profile data for each KOL via the TwitterAPI.io API
+- Fetches Twitter profile data for each KOL using the configured profile API
 - Scores profiles against a **3-tier keyword dictionary** (strong, bot, soft)
 - Flags suspicious accounts (copy-trade promoters, signal sellers, bot operators)
 - Updates `farmer_risk_score` and `farmer_evidence` in the database
@@ -66,7 +66,7 @@ twitter-scan/
 - **Python 3.10+**
 - **Node.js 18+** (for the Dashboard)
 - **Supabase** project with the required tables (see [Database Setup](#database-setup))
-- **TwitterAPI.io** API key (for farmer scanning & profile linking)
+- For farmer scanning and fuzzy profile linking, set `SCAN_BLIPBIRD_KEY` in the project `.env` to opt into paid profile reads. It works without a legacy key. Remove it to select the original TwitterAPI.io client, whose service has shut down.
 
 ---
 
@@ -252,7 +252,7 @@ npm run dev
 | `SUPABASE_SERVICE_KEY` | Supabase service role key (full write access) |
 | `SOURCE_SUPABASE_URL` | Public source Supabase URL (read-only trade data) |
 | `SOURCE_SUPABASE_ANON_KEY` | Public anon key for the source Supabase |
-| `TWITTER_API_KEY` | API key from TwitterAPI.io |
+| `SCAN_BLIPBIRD_KEY` | Optional Blipbird key for both profile lookups. Takes precedence over the legacy `TWITTER_API_KEY`. |
 
 ### `DASHBOARD/.env.local`
 
